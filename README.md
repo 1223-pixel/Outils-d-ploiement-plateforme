@@ -44,35 +44,63 @@ d'environnements informatiques à partir de code. Les étudiants apprennent à :
 
 ## 🚀 Projets proposés
 
-Les projets valident le module. Chaque équipe choisit **un** sujet et doit automatiser
-le déploiement de bout en bout dans une logique **DevSecOps**.
+Chaque équipe choisit **un** sujet. Le déploiement doit être automatisé de bout en bout,
+dans une logique **DevSecOps**.
 
-### Projet 1 — Plateforme PaaS de « Workers »
-Prototype de PaaS qui gère dynamiquement un parc de machines (Workers) et les loue
-à des clients pour une durée déterminée.
-- Les Workers s'enregistrent d'eux-mêmes auprès du serveur (infrastructure opportuniste)
-- Continuité de service en cas de panne matérielle
-- **Outils :** Docker, Ansible, Vagrant
+### Projet 1 — PaaS et infrastructure opportuniste
+Prototype de **Platform as a Service (PaaS)** qui gère dynamiquement un parc de machines (les « Workers »).
+- Louer les Workers à des clients pour une durée déterminée
+- Assurer la continuité de service, même en cas de panne matérielle
+- Infrastructure opportuniste : le serveur ne connaît pas les ressources à l'avance, elles s'enregistrent d'elles-mêmes
+- Le passage de Vagrant à Docker montre comment s'adapter à des architectures hétérogènes
 
-### Projet 2 — Plateforme de conteneurs isolés pour le pentesting
-Plateforme qui fournit à chaque utilisateur un environnement isolé d'analyse de sécurité.
-- Isolation stricte : 1 utilisateur = 1 conteneur
-- Provisionnement, surveillance et réparation automatiques des conteneurs
-- **Outils :** Vagrant, Ansible, Docker, Docker Compose, Flask, PostgreSQL, Traefik
+### Projet 2 —  "Lab hacker" de machines éphémères
+Automatiser la mise à disposition, la configuration et la gestion de **machines éphémères** (conteneurs Docker).
+- Environnement centralisé, sécurisé et entièrement automatisé
+- Les utilisateurs réservent des machines préconfigurées, de façon simple et rapide
+- Gestion robuste des ressources, sécurité renforcée et résilience face aux pannes
+- Principes DevOps et microservices : automatisation, scalabilité, simplicité d'utilisation
+- **Outils :** API REST (scheduler), base de données, reverse proxy, Docker, CLI dédiée
 
 ### Projet 3 — Location d'instances avec accès SSH
-Application web qui permet de louer des conteneurs Docker (plusieurs distributions Linux)
-pour une durée choisie, avec un accès SSH.
-- Inscription / connexion et tableau de bord utilisateur
-- Haute disponibilité et résilience
-- **Tâches :** API web (Flask), playbooks Ansible, base de données (comptes, locations),
-  déploiement des VM et conteneurs (Docker Compose)
+Application web **Flask** pour louer des machines virtuelles (des conteneurs ici).
+- Connexion ou création de compte, puis accès à un tableau de bord
+- Location de conteneurs de différentes distributions, pour une durée choisie
+- Accès SSH fourni à chaque location
+- Service résilient et hautement disponible en cas de crash ou de perte d'accès
+- **4 parties :** API web, Ansible (playbooks), base de données (comptes, locations), déploiement des VM (Docker Compose)
+
+### Projet 4 — Location de ressources pour le pentest
+Scénario fictif : un pays sans RGPD ni loi restrictive. Il faut mettre en place un système
+d'**emprunt de ressources informatiques** pour que des clients fassent du pentest.
+- Les ressources peuvent disparaître à tout moment : il faut gérer un **pool** pour garantir l'accès au client
+- Empêcher toute utilisation des ressources en dehors de la période de location
+- **Mots-clés :** load balancer, serveur web, base de données, serveur VPN, pool
+
+### Projet 5 — Conteneurs isolés pour le pentesting
+Plateforme de gestion dynamique de conteneurs Docker, qui fournit des environnements isolés
+pour le pentesting et l'analyse de sécurité.
+- Provisionnement, surveillance et réparation automatiques, sans intervention humaine
+- Isolation stricte : 1 utilisateur = 1 conteneur
+- Qualité de service optimale et système entièrement reproductible (Infrastructure as Code)
+- **Mots-clés:** Vagrant, Ansible, Docker, Docker Compose, Flask, PostgreSQL, Traefik
+
+### Projet 6 — Infrastructure contrôlée par un acteur malveillant
+Plateforme de démonstration d'une infrastructure contrôlée par un acteur malveillant.
+- Monitoring en temps réel
+- Affecter des utilisateurs à des machines sans connaître les accès du client
+- Déploiement automatisé, indépendant de la plateforme de virtualisation
+- Interface commune pour créer les machines virtuelles sur l'hôte
+- Déploiement possible sur un hébergement centralisé (VMware, Proxmox, etc.)
+- Accès au système sans passer par la ligne de commande
+- Séparation entre le serveur web et la gestion de l'infrastructure
+- Expiration automatique des accès utilisateurs
+- Notification et alerte en cas d'indisponibilité d'un élément de l'infrastructure
 
 ---
 
 ## 📁 Organisation du dépôt
 
-```
 IaC-DevSecOps/
 ├── Cours/
 ├── TD-TP/
@@ -80,10 +108,12 @@ IaC-DevSecOps/
 │   ├── 2-Ansible/
 │   └── 3-DevSecOps/
 └── Projets/
-    ├── Projet1-PaaS-Workers/
-    ├── Projet2-Pentest-Conteneurs/
-    └── Projet3-Location-SSH/
-
+    ├── Projet1-PaaS-Opportuniste/
+    ├── Projet2-Lab-Hacker/
+    ├── Projet3-Location-SSH/
+    ├── Projet4-Pool-Pentest/
+    ├── Projet5-Conteneurs-Isoles/
+    └── Projet6-Infra-Malveillante/
 
 ---
 
